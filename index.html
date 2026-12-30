@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Klicker-Simulator</title>
+
+    <style>
+        body {
+            background: radial-gradient(lightgreen, blue, darkred);
+            border: 4px solid gold;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        h1 {
+            color: #6b705c;
+            font-size: 32px;
+        }
+
+        .karte {
+            background-color: #ffffff !important;
+            color: #333333;
+            color-scheme: light;
+            width: 80%;
+            max-width: 400px;
+            margin: 80px auto;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            box-sizing: border-box;
+            border: 4px solid gold;
+        }
+
+        button {
+            background-color: lightblue;
+            color: #a3a380;
+            padding: 12px;
+            border-radius: 10px;
+            border: 4px solid #6b705c;
+            margin: 5px;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #6b705c;
+            color: white;
+        }
+
+        #klickButton {
+            font-size: 25px;
+            padding: 20px 35px;
+            background-color: lightgreen;
+        }
+
+        #punkte {
+            color: #6b705c;
+            font-weight: bold;
+            font-size: 22px;
+        }
+
+        #ergebnis {
+            color: #6b705c;
+            font-weight: bold;
+        }
+
+        :root {
+            color-scheme: light;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="karte">
+
+        <h1>Klicker-Simulator</h1>
+
+        <p>Klicke auf den Button und sammle Punkte!</p>
+
+        <button id="klickButton" onclick="klicken()">
+            KLICK MICH!
+        </button>
+
+        <p id="ergebnis"></p>
+
+        <p>Punkte:</p>
+        <p id="punkte">0</p>
+
+        <p>Rebirths:</p>
+        <p id="rebirths">0</p>
+
+        <p>Multiplikator:</p>
+        <p id="multiplikator">x1</p>
+
+        <button id="rebirthButton" onclick="rebirth()">
+            Rebirth (50 Punkte)
+        </button>
+
+        <br><br>
+
+    </div>
+
+    <script>
+
+        let nummer = 0;
+        let rebirths = 0;
+        let multiplikator = 1;
+        let rebirthKosten = 50;
+
+        function klicken() {
+            nummer += multiplikator;
+
+            document.getElementById("punkte").innerHTML = nummer;
+
+            document.getElementById("ergebnis").innerHTML =
+            "+" + multiplikator + " Punkte! 🎉";
+        }
+
+        function rebirth() {
+
+            if (nummer >= rebirthKosten) {
+
+                nummer = 0;
+                rebirths++;
+                multiplikator++;
+                rebirthKosten += 50;
+
+                document.getElementById("punkte").innerHTML = nummer;
+
+                document.getElementById("rebirths").innerHTML =
+                rebirths;
+
+                document.getElementById("multiplikator").innerHTML =
+                "x" + multiplikator;
+
+                document.getElementById("ergebnis").innerHTML =
+                "REBIRTH erfolgreich! 🚀";
+
+                document.getElementById("rebirthButton").innerHTML =
+                "Rebirth (" + rebirthKosten + " Punkte)";
+            }
+
+            else {
+
+                document.getElementById("ergebnis").innerHTML =
+                "Du brauchst " + rebirthKosten + " Punkte! 😅";
+
+            }
+        }
+
+    </script>
+
+</body>
+</html>
