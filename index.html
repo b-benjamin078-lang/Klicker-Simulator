@@ -1,9 +1,17 @@
+
 <!DOCTYPE html>
 <html>
 <head>
     <title>Klicker-Simulator</title>
 
     <style>
+    .shop {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    border: 3px solid gold;
+    border-radius: 15px;
+    }
         body {
             background: radial-gradient(lightgreen, blue, darkred);
             border: 4px solid gold;
@@ -74,7 +82,7 @@
 
         <h1>Klicker-Simulator</h1>
 
-        <p>Klicke auf den Button und sammle Punkte!</p>
+        <p>Klicke und sammle Punkte!</p>
 
         <button id="klickButton" onclick="klicken()">
             KLICK MICH!
@@ -85,18 +93,43 @@
         <p>Punkte:</p>
         <p id="punkte">0</p>
 
+        <p>Punkte pro Klick:</p>
+        <p id="proKlick">1</p>
+
         <p>Rebirths:</p>
         <p id="rebirths">0</p>
 
         <p>Multiplikator:</p>
         <p id="multiplikator">x1</p>
 
+        <hr>
+
+        <h2>🚀 Rebirth</h2>
+
         <button id="rebirthButton" onclick="rebirth()">
             Rebirth (50 Punkte)
         </button>
 
-        <br><br>
+       <hr>
 
+<button onclick="shopOeffnen()">
+    🛒 SHOP
+</button>
+
+<div class="shop" id="shop">
+
+    <h2>🛒 Upgrade-Shop</h2>
+
+    <p>Jedes Upgrade gibt dir einen zusätzlichen Punkt pro Klick.</p>
+
+    <p>Gekaufte Upgrades:</p>
+    <p id="upgrades">0</p>
+
+    <button id="upgradeButton" onclick="upgradeKaufen()">
+        Klick-Upgrade (25 Punkte)
+    </button>
+
+</div>
     </div>
 
     <script>
@@ -106,13 +139,63 @@
         let multiplikator = 1;
         let rebirthKosten = 50;
 
-        function klicken() {
-            nummer += multiplikator;
+        let upgrades = 0;
+        let upgradeKosten = 25;
+
+        function aktualisieren() {
 
             document.getElementById("punkte").innerHTML = nummer;
 
+            document.getElementById("rebirths").innerHTML = rebirths;
+
+            document.getElementById("multiplikator").innerHTML =
+            "x" + multiplikator;
+
+            document.getElementById("upgrades").innerHTML = upgrades;
+
+            document.getElementById("proKlick").innerHTML =
+            multiplikator * (upgrades + 1);
+
+            document.getElementById("rebirthButton").innerHTML =
+            "Rebirth (" + rebirthKosten + " Punkte)";
+
+            document.getElementById("upgradeButton").innerHTML =
+            "Klick-Upgrade (" + upgradeKosten + " Punkte)";
+        }
+
+        function klicken() {
+
+            nummer += multiplikator * (upgrades + 1);
+
+            aktualisieren();
+
             document.getElementById("ergebnis").innerHTML =
-            "+" + multiplikator + " Punkte! 🎉";
+            "+" + (multiplikator * (upgrades + 1)) + " Punkte! 🎉";
+        }
+
+        function upgradeKaufen() {
+
+            if (nummer >= upgradeKosten) {
+
+                nummer -= upgradeKosten;
+
+                upgrades++;
+
+                upgradeKosten += 25;
+
+                document.getElementById("ergebnis").innerHTML =
+                "Upgrade gekauft! 🛒";
+
+                aktualisieren();
+
+            }
+
+            else {
+
+                document.getElementById("ergebnis").innerHTML =
+                "Du brauchst " + upgradeKosten + " Punkte! 😅";
+
+            }
         }
 
         function rebirth() {
@@ -120,23 +203,18 @@
             if (nummer >= rebirthKosten) {
 
                 nummer = 0;
+
                 rebirths++;
+
                 multiplikator++;
+
                 rebirthKosten += 50;
-
-                document.getElementById("punkte").innerHTML = nummer;
-
-                document.getElementById("rebirths").innerHTML =
-                rebirths;
-
-                document.getElementById("multiplikator").innerHTML =
-                "x" + multiplikator;
 
                 document.getElementById("ergebnis").innerHTML =
                 "REBIRTH erfolgreich! 🚀";
 
-                document.getElementById("rebirthButton").innerHTML =
-                "Rebirth (" + rebirthKosten + " Punkte)";
+                aktualisieren();
+
             }
 
             else {
@@ -146,6 +224,21 @@
 
             }
         }
+
+        aktualisieren();
+        function shopOeffnen() {
+
+    let shop = document.getElementById("shop");
+
+    if (shop.style.display == "block") {
+        shop.style.display = "none";
+    }
+
+    else {
+        shop.style.display = "block";
+    }
+
+}
 
     </script>
 
